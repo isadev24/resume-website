@@ -106,3 +106,103 @@ nav a { display: inline-block; padding: 6px 12px; }
     outline: 3px solid #2563eb;
     outline-offset: 2px;
 }
+
+
+/* JavaScript features: buttons, cards, goal list and form feedback */
+#portfolio-greeting { margin: 8px 0 0; }
+nav button, .project-more, #add-goal, .goal-list button {
+    background: #222;
+    color: white;
+    border: 1px solid #444;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font: inherit;
+    cursor: pointer;
+}
+nav button:hover, .project-more:hover, #add-goal:hover, .goal-list button:hover {
+    background: #444;
+}
+.project { cursor: pointer; }
+.project-more { margin-top: 10px; }
+.project-details { display: none; margin-bottom: 0; }
+.project.active { background: #e4edf7; border: 2px solid #315a87; }
+.project.active .project-details { display: block; }
+.goal-entry { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.goal-entry input {
+    flex: 1 1 200px;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #888;
+    border-radius: 5px;
+    font: inherit;
+}
+.goal-list { padding-left: 0; list-style: none; }
+.goal-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 10px;
+    background: #eee;
+}
+#goal-feedback { min-height: 1.3em; }
+#message-counter { display: block; color: #555; }
+#message-counter.warning { color: #b02020; font-weight: bold; }
+#contact-feedback.success {
+    background: #e0f1e2;
+    color: #195b29;
+    border-radius: 5px;
+    padding: 12px;
+}
+#back-to-top {
+    display: none;
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    padding: 10px;
+    border: 1px solid #666;
+    border-radius: 5px;
+    background: #222;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+#back-to-top.show { display: block; }
+nav button:focus-visible, .project-more:focus-visible,
+.goal-entry input:focus-visible, #add-goal:focus-visible,
+.goal-list button:focus-visible, #back-to-top:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Dark mode: CSS changes every coloured part of the site. */
+body.dark { background: #121212; color: #eee; }
+body.dark header, body.dark footer { background: #090909; color: #f4f4f4; }
+body.dark nav { background: #252525; }
+body.dark a, body.dark nav a { color: #bdd9ff; }
+body.dark section { background: #202020; }
+body.dark .project { background: #2b2b2b; border-color: #696969; }
+body.dark .project.active { background: #32445b; border-color: #91c0ff; }
+body.dark .skills li, body.dark .goal-list li { background: #353535; }
+body.dark #contact input, body.dark #contact select,
+body.dark #contact textarea, body.dark .goal-entry input {
+    background: #2e2e2e;
+    color: #fff;
+    border-color: #888;
+}
+body.dark nav button, body.dark .project-more, body.dark #add-goal,
+body.dark .goal-list button, body.dark #contact button,
+body.dark #back-to-top { background: #414141; color: #fff; border-color: #888; }
+body.dark nav button:hover, body.dark .project-more:hover,
+body.dark #add-goal:hover, body.dark #contact button:hover { background: #5a5a5a; }
+body.dark #message-counter { color: #ccc; }
+body.dark #message-counter.warning { color: #ff9696; }
+body.dark #contact-feedback.success { background: #233b2b; color: #c7ffd4; }
+
+@media (max-width: 600px) {
+    .goal-entry { flex-direction: column; align-items: stretch; }
+    .goal-entry input { flex: 1 1 auto; width: 100%; }
+    .goal-list li { overflow-wrap: anywhere; }
+}
