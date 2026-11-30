@@ -11,5 +11,7 @@ To enter the webpage, just enter the published github site: https://isadev24.git
 Bonus challenges completed
 
 **C1:** Back-to-top button appears when scrolling down.
+
 **C3:** Goals do not repeat
+
 **C4:** Opening a project card closes another open card.
